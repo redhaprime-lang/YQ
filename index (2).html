@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الياقوت | الصرح الكهربائي الأفخم في العراق</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* تعريف الألوان الملكية */
+        :root {
+            --gold-primary: #d4af37;
+            --gold-secondary: #f1d37e;
+            --deep-black: #05070a;
+            --royal-blue: #1a202c;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--deep-black);
+            color: #e2e8f0;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 1. تأثير السعفة الذهبية (Intro) */
+        .intro-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--deep-black); z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            animation: finalFadeOut 1s forwards 3.5s;
+        }
+
+        .sweep-effect {
+            font-size: clamp(50px, 12vw, 120px);
+            font-family: 'Amiri', serif;
+            font-weight: 900;
+            color: transparent;
+            background: linear-gradient(90deg, transparent 0%, var(--gold-primary) 50%, transparent 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: goldSweep 2.5s ease-in-out infinite;
+            letter-spacing: 15px;
+        }
+
+        @keyframes goldSweep {
+            0% { background-position: -200% 0; opacity: 0; }
+            50% { opacity: 1; }
+            100% { background-position: 200% 0; opacity: 0; }
+        }
+
+        @keyframes finalFadeOut { to { opacity: 0; visibility: hidden; } }
+
+        /* 2. الهيدر (Header Section) */
+        .luxury-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #111827 0%, var(--deep-black) 100%);
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-logo {
+            font-family: 'Amiri', serif;
+            font-size: 100px;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+            animation: floating 4s infinite ease-in-out;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            letter-spacing: 10px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* 3. قسم الرؤية والأهداف (Vision & Mission) */
+        .content-section {
+            padding: 100px 10%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 45px;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+        }
+
+        .section-header .line {
+            width: 100px; height: 2px;
+            background: var(--gold-primary);
+            margin: auto;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .vision-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 50px;
+            border-radius: 30px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-card:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.03);
+            transform: translateY(-15px);
+        }
+
+        .vision-card h3 {
+            color: var(--gold-primary);
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .vision-card p {
+            line-height: 2;
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        /* 4. معرض المنتجات (Product Gallery) - احتضان النباتات */
+        .products-showcase {
+            padding: 100px 5%;
+            background: #080a0f;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 80px;
+            justify-items: center;
+        }
+
+        .product-frame {
+            position: relative;
+            width: 350px;
+            height: 450px;
+        }
+
+        /* الأغصان النباتية التي تحتضن الصورة */
+        .botanical-embrace {
+            position: absolute;
+            top: -30px; left: -30px; right: -30px; bottom: -30px;
+            border: 2px solid rgba(212, 175, 55, 0.15);
+            border-radius: 40px;
+            pointer-events: none;
+            animation: rotateFrame 10s infinite linear;
+        }
+
+        .botanical-embrace::before, .botanical-embrace::after {
+            content: "🌿";
+            position: absolute;
+            font-size: 40px;
+            filter: sepia(1) saturate(5) hue-rotate(10deg) brightness(0.8);
+        }
+        .botanical-embrace::before { top: -20px; left: 50%; transform: translateX(-50%); }
+        .botanical-embrace::after { bottom: -20px; left: 50%; transform: translateX(-50%); }
+
+        .product-image {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 25px;
+            filter: grayscale(0.2) brightness(0.8);
+            transition: var(--transition-smooth);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .product-frame:hover .product-image {
+            filter: grayscale(0) brightness(1.1);
+            transform: scale(1.03);
+        }
+
+        .product-info-overlay {
+            position: absolute; bottom: 20px; left: 20px; right: 20px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .product-tag {
+            background: var(--gold-primary);
+            color: var(--deep-black);
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: 900;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* 5. قسم التمييز (20 سنة ضمان) */
+        .warranty-mega-section {
+            background: linear-gradient(to bottom, var(--deep-black), #1a202c, var(--deep-black));
+            padding: 150px 10%;
+            text-align: center;
+        }
+
+        .big-number {
+            font-size: 150px;
+            font-weight: 900;
+            background: linear-gradient(to bottom, var(--gold-primary), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        /* 6. الفوتر (Footer) */
+        .luxury-footer {
+            padding: 100px 10% 50px 10%;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-btn {
+            background: var(--gold-primary);
+            color: var(--deep-black);
+            padding: 25px 80px;
+            border-radius: 100px;
+            font-size: 22px;
+            font-weight: 900;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+            margin-bottom: 50px;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.4);
+        }
+
+        /* التحريك (Animations) */
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes rotateFrame {
+            0% { border-radius: 40px; }
+            50% { border-radius: 60px 20px 60px 20px; transform: scale(1.02); }
+            100% { border-radius: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-logo { font-size: 60px; }
+            .content-section { padding: 50px 5%; }
+            .big-number { font-size: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="intro-screen">
+        <div class="sweep-effect">الـيـاقـوت</div>
+    </div>
+
+    <header class="luxury-hero">
+        <div class="hero-logo">الياقوت</div>
+        <div class="hero-subtitle">حيث تلتقي الفخامة بالأمان الكهربائي</div>
+    </header>
+
+    <section class="content-section">
+        <div class="section-header">
+            <h2>فلسفة الياقوت</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="vision-grid">
+            <div class="vision-card">
+                <h3>رؤيتنا الاستراتيجية</h3>
+                <p>أن تصبح علامة "الياقوت" التجارية هي المعيار الأول للجودة في العراق، ليس فقط كشركة بيع، بل كشريك أساسي في إعمار البيوت والمنشآت بأحدث تقنيات الإنارة العالمية التي تجمع بين التوفير والجمالية.</p>
+            </div>
+            <div class="vision-card">
+                <h3>هدفنا المنشود</h3>
+                <p>تجهيز السوق العراقي بمنتجات كهربائية (بلك سويج وإنارة) تكسر القاعدة التقليدية، من خلال تقديم أطول فترات ضمان حقيقية تصل إلى 20 عاماً، لنثبت للعالم أن التاجر العراقي يبحث عن الأمان لزبائنه أولاً.</p>
+            </div>
+            <div class="vision-card">
+                <h3>قيمنا الملكية</h3>
+                <p>الصدق في التعامل، الالتزام بمواعيد التجهيز، وتقديم خدمات ما بعد البيع التي تجعل من مقتني منتجات الياقوت يشعر بتميز دائم واهتمام مستمر من قبل فريقنا المختص.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-showcase">
+        <div class="section-header">
+            <h2 style="color: white;">مجموعة النخبة</h2>
+            <p style="color: var(--gold-primary);">منتجات مختارة بعناية لتناسب أرقى الأذواق</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="product-frame">
+                <div class="botanical-embrace"></div>
+                <img src="https://i.ibb.co/5780467231400594852_121.jpg" class="product-image" alt="ليد الياقوت 60 واط">
+                <div class="product-info-overlay">
+                    <span class="product-tag">LED BULB - 60W</span>
+                    <h4 style="color: var(--gold-primary);">الإنارة الذكية</h4>
+                    <p style="font-size: 12px; color: #94a3b8;">ضمان 2 سنة | عمر افتراضي 30,000 ساعة</p>
+                </div>
+            </div>
+
+            <div class="product-frame">
+                <div class="botanical-embrace"></div>
+                <img src="https://i.ibb.co/5780467231400594853_121.jpg" class="product-image" alt="ليد الياقوت 50 واط">
+                <div class="product-info-overlay">
+                    <span class="product-tag">LED BULB - 50W</span>
+                    <h4 style="color: var(--gold-primary);">الأداء المستقر</h4>
+                    <p style="font-size: 12px; color: #94a3b8;">مصممة للعمل الشاق في كافة الظروف الجوية</p>
+                </div>
+            </div>
+
+            <div class="product-frame">
+                <div class="botanical-embrace"></div>
+                <img src="https://i.ibb.co/5780467231400594856_121.jpg" class="product-image" alt="ليد الياقوت 40 واط">
+                <div class="product-info-overlay">
+                    <span class="product-tag">LED BULB - 40W</span>
+                    <h4 style="color: var(--gold-primary);">الكفاءة العالية</h4>
+                    <p style="font-size: 12px; color: #94a3b8;">توفير الطاقة بنسبة تصل إلى 80%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="warranty-mega-section">
+        <div class="big-number">5</div>
+        <h2 style="font-size: 40px; color: white;">عـامـاً مـن الـثـقـة</h2>
+        <p style="max-width: 600px; margin: 30px auto; color: #94a3b8; line-height: 2;">
+            في الياقوت، نحن لا نمنحك ضماناً ورقياً فقط، بل نمنحك عهداً بالاستمرارية. البلك سويج لدينا مصمم ليدوم طويلاً، ومكفول لمدة عقدين من الزمان ضد كافة العيوب المصنعية.
+        </p>
+    </section>
+
+    <footer class="luxury-footer">
+        <a href="tel:+9647714457563" class="contact-btn">اتصل بدار الفخامة</a>
+        
+        <div style="display: flex; gap: 30px; margin-bottom: 40px;">
+            <div style="text-align: center;">
+                <h5 style="color: var(--gold-primary);">الموقع</h5>
+                <p>بغداد - تقاطع النهروان</p>
+            </div>
+            <div style="text-align: center;">
+                <h5 style="color: var(--gold-primary);">المبيعات</h5>
+                <p>+964 771 445 7563</p>
+            </div>
+        </div>
+
+        <p style="color: #475569; font-size: 12px; letter-spacing: 2px;">
+            DESIGNED EXCLUSIVELY FOR AL-YAQOOT LUXURY ELECTRIC © 2026
+        </p>
+    </footer>
+
+</body>
+</html>
